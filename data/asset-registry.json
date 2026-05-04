@@ -1,0 +1,69 @@
+{
+  "registry": {
+    "totalAssets": 454,
+    "lastUpdated": "2026-05-04T12:00:00Z",
+    "categories": [
+      {
+        "id": "CAT-LAPTOP",
+        "name": "Laptops",
+        "count": 186,
+        "avgValue": 65000,
+        "highRisk": 23
+      },
+      {
+        "id": "CAT-DESKTOP",
+        "name": "Desktop Computers",
+        "count": 96,
+        "avgValue": 45000,
+        "highRisk": 8
+      },
+      {
+        "id": "CAT-SERVER",
+        "name": "Server Equipment",
+        "count": 24,
+        "avgValue": 250000,
+        "highRisk": 5
+      },
+      {
+        "id": "CAT-PROJECTOR",
+        "name": "Projectors",
+        "count": 32,
+        "avgValue": 35000,
+        "highRisk": 6
+      },
+      {
+        "id": "CAT-TABLET",
+        "name": "Tablets & iPads",
+        "count": 64,
+        "avgValue": 40000,
+        "highRisk": 12
+      },
+      {
+        "id": "CAT-CAMERA",
+        "name": "Camera Equipment",
+        "count": 28,
+        "avgValue": 75000,
+        "highRisk": 4
+      },
+      {
+        "id": "CAT-MISC",
+        "name": "Miscellaneous Electronics",
+        "count": 24,
+        "avgValue": 15000,
+        "highRisk": 3
+      }
+    ],
+    "assets": [
+      { "id": "ASSET-LP-001", "type": "Laptop", "brand": "Dell XPS 15", "zone": "Z001", "rfidTag": "RFID-TAG-A001", "status": "in_zone", "lastSeen": "2026-05-04T11:45:00Z", "riskScore": 0.12, "assignedTo": "Dr. K. Sharma" },
+      { "id": "ASSET-LP-002", "type": "Laptop", "brand": "HP Elitebook 840", "zone": "Z001", "rfidTag": "RFID-TAG-A002", "status": "in_zone", "lastSeen": "2026-05-04T11:50:00Z", "riskScore": 0.08, "assignedTo": "Lab Asset" },
+      { "id": "ASSET-LP-003", "type": "Laptop", "brand": "Lenovo ThinkPad X1", "zone": "Z002", "rfidTag": "RFID-TAG-B001", "status": "in_zone", "lastSeen": "2026-05-04T11:30:00Z", "riskScore": 0.35, "assignedTo": "Library Asset" },
+      { "id": "ASSET-LP-004", "type": "Laptop", "brand": "Apple MacBook Pro", "zone": "Z002", "rfidTag": "RFID-TAG-B002", "status": "alert", "lastSeen": "2026-05-04T11:22:00Z", "riskScore": 0.87, "assignedTo": "Prof. M. Nair" },
+      { "id": "ASSET-LP-005", "type": "Laptop", "brand": "Asus ROG Strix", "zone": "Z004", "rfidTag": "RFID-TAG-D001", "status": "in_zone", "lastSeen": "2026-05-04T11:55:00Z", "riskScore": 0.15, "assignedTo": "Electronics Lab" },
+      { "id": "ASSET-SRV-001", "type": "Server", "brand": "Dell PowerEdge R740", "zone": "Z003", "rfidTag": "RFID-TAG-C001", "status": "in_zone", "lastSeen": "2026-05-04T12:00:00Z", "riskScore": 0.05, "assignedTo": "IT Department" },
+      { "id": "ASSET-TAB-001", "type": "Tablet", "brand": "iPad Pro 12.9", "zone": "Z005", "rfidTag": "RFID-TAG-E001", "status": "missing", "lastSeen": "2026-05-03T22:15:00Z", "riskScore": 0.95, "assignedTo": "Student Hostel" },
+      { "id": "ASSET-PRJ-001", "type": "Projector", "brand": "Epson EB-X51", "zone": "Z001", "rfidTag": "RFID-TAG-A010", "status": "in_zone", "lastSeen": "2026-05-04T09:00:00Z", "riskScore": 0.22, "assignedTo": "CS Lab A" },
+      { "id": "ASSET-CAM-001", "type": "Camera", "brand": "Sony Alpha 7R", "zone": "Z002", "rfidTag": "RFID-TAG-B010", "status": "in_zone", "lastSeen": "2026-05-04T10:30:00Z", "riskScore": 0.41, "assignedTo": "Media Dept" },
+      { "id": "ASSET-LP-006", "type": "Laptop", "brand": "MSI Creator Pro", "zone": "Z006", "rfidTag": "RFID-TAG-F001", "status": "alert", "lastSeen": "2026-05-04T11:10:00Z", "riskScore": 0.78, "assignedTo": "Unknown" }
+    ]
+  }
+}

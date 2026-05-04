@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SENTINEL AI — Asset Theft Intelligence Platform</title>
+<meta name="description" content="Advanced AI/ML-powered asset theft detection, prediction and prevention system for institutional environments."/>
+<link rel="stylesheet" href="assets/css/main.css"/>
+<link rel="stylesheet" href="assets/css/animations.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nav-brand" href="index.html">
+    <div class="nav-logo">🛡️</div>
+    <div><div class="nav-title">SENTINEL AI</div><div class="nav-subtitle">Asset Protection Intelligence</div></div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link active" href="index.html">⌂ Command Center</a>
+    <a class="nav-link" href="dashboard.html">📹 Live Monitor</a>
+    <a class="nav-link" href="analytics.html">📊 Analytics</a>
+    <a class="nav-link" href="incidents.html">📋 Incidents</a>
+  </div>
+  <div class="nav-status">
+    <div id="threatBadge" class="threat-badge medium"><span class="pulse-dot"></span>MEDIUM THREAT</div>
+    <span class="mono text-muted text-xs" id="liveClock">--:--:--</span>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- TICKER BAR -->
+<div class="ticker-bar">
+  <span class="ticker-label"><span class="live-dot"></span> LIVE ALERTS</span>
+  <div class="ticker-wrap" style="flex:1">
+    <div class="ticker-inner" id="tickerInner">
+      <span class="ticker-item"><span class="dot" style="background:#ef4444"></span>CRITICAL: iPad Pro missing — Hostel C (23:15)</span>
+      <span class="ticker-item"><span class="dot" style="background:#f59e0b"></span>HIGH: Suspicious loitering near Library Laptop Zone — CAM-04</span>
+      <span class="ticker-item"><span class="dot" style="background:#ef4444"></span>CRITICAL: Biometric bypass attempt — Server Room (01:30)</span>
+      <span class="ticker-item"><span class="dot" style="background:#f59e0b"></span>HIGH: RFID tag offline — MacBook Pro Z002</span>
+      <span class="ticker-item"><span class="dot" style="background:#00d4ff"></span>INFO: Smart lock CAM-01 unlocked outside permitted hours</span>
+      <span class="ticker-item"><span class="dot" style="background:#ef4444"></span>CRITICAL: iPad Pro missing — Hostel C (23:15)</span>
+      <span class="ticker-item"><span class="dot" style="background:#f59e0b"></span>HIGH: Suspicious loitering near Library Laptop Zone — CAM-04</span>
+      <span class="ticker-item"><span class="dot" style="background:#ef4444"></span>CRITICAL: Biometric bypass attempt — Server Room (01:30)</span>
+      <span class="ticker-item"><span class="dot" style="background:#f59e0b"></span>HIGH: RFID tag offline — MacBook Pro Z002</span>
+      <span class="ticker-item"><span class="dot" style="background:#00d4ff"></span>INFO: Smart lock CAM-01 unlocked outside permitted hours</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">🔬 Multi-Modal AI Surveillance Platform</div>
+  <h1 class="hero-title">Predict. Detect.<br/>Prevent Asset Theft.</h1>
+  <p class="hero-sub">SENTINEL AI fuses computer vision, behavioral analytics, IoT sensor data, and predictive modeling to secure your institution's assets in real time — with sub-2-second threat detection.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+    <a href="dashboard.html" class="btn btn-primary" style="font-size:0.95rem;padding:0.75rem 2rem">📹 Live Monitor</a>
+    <a href="analytics.html" class="btn btn-ghost" style="font-size:0.95rem;padding:0.75rem 2rem">📊 Analytics</a>
+  </div>
+</section>
+
+<!-- LIVE STATS -->
+<div class="container">
+  <div class="stats-grid stagger">
+    <div class="card glow-cyan">
+      <div class="card-header">
+        <span class="card-title">Assets Tracked</span>
+        <div class="card-icon" style="background:rgba(0,212,255,0.15)">📡</div>
+      </div>
+      <div class="card-value text-cyan" id="statAssets">454</div>
+      <div class="card-label">RFID-tagged across 6 zones</div>
+      <div class="progress-bar mt-1"><div class="progress-fill cyan" style="width:91%"></div></div>
+      <div class="card-trend up">↑ 91% coverage active</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Active Cameras</span>
+        <div class="card-icon" style="background:rgba(16,185,129,0.15)">📷</div>
+      </div>
+      <div class="card-value text-safe">12<span style="font-size:1rem;color:var(--text-muted)">/12</span></div>
+      <div class="card-label">All feeds online</div>
+      <div class="progress-bar mt-1"><div class="progress-fill safe" style="width:100%"></div></div>
+      <div class="card-trend up">↑ 100% uptime</div>
+    </div>
+    <div class="card glow-warn">
+      <div class="card-header">
+        <span class="card-title">Alerts Today</span>
+        <div class="card-icon" style="background:rgba(245,158,11,0.15)">⚠️</div>
+      </div>
+      <div class="card-value text-warn" id="statAlerts">7</div>
+      <div class="card-label">2 critical unacknowledged</div>
+      <div class="progress-bar mt-1"><div class="progress-fill warn" style="width:58%"></div></div>
+      <div class="card-trend down">↓ 3 resolved in last hour</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Missing Assets</span>
+        <div class="card-icon" style="background:rgba(239,68,68,0.15)">🔴</div>
+      </div>
+      <div class="card-value text-danger" id="statMissing">2</div>
+      <div class="card-label">iPad Pro · MSI Laptop</div>
+      <div class="progress-bar mt-1"><div class="progress-fill danger" style="width:100%"></div></div>
+      <div class="card-trend down">↑ Action required</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Overall Risk</span>
+        <div class="card-icon" style="background:rgba(139,92,246,0.15)">🧠</div>
+      </div>
+      <div class="card-value text-purple" id="statRisk">64%</div>
+      <div class="card-label">Predictive risk score</div>
+      <div class="progress-bar mt-1"><div class="progress-fill" style="width:64%;background:var(--accent-purple)"></div></div>
+      <div class="card-trend down">↑ Elevated — exam period</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Incidents Prevented</span>
+        <div class="card-icon" style="background:rgba(16,185,129,0.15)">✅</div>
+      </div>
+      <div class="card-value text-safe">31</div>
+      <div class="card-label">This month via AI alerts</div>
+      <div class="progress-bar mt-1"><div class="progress-fill safe" style="width:76%"></div></div>
+      <div class="card-trend up">↑ ₹32L asset value saved</div>
+    </div>
+  </div>
+
+  <!-- AI MODULES SHOWCASE -->
+  <div class="section mt-2">
+    <div class="section-header">
+      <div class="section-title">🧠 AI Intelligence Layers <span>Multi-modal detection pipeline</span></div>
+    </div>
+    <div class="grid-4 stagger">
+      <div class="card" style="border-top:2px solid var(--accent-cyan)">
+        <div style="font-size:2rem;margin-bottom:0.75rem">👁️</div>
+        <div style="font-weight:700;margin-bottom:0.4rem">Computer Vision</div>
+        <div class="text-sm text-muted" style="margin-bottom:0.75rem">YOLOv8-class real-time object detection, person re-identification, suspicious object tracking across 12 cameras.</div>
+        <div class="badge badge-info">ACTIVE</div>
+      </div>
+      <div class="card" style="border-top:2px solid var(--accent-purple)">
+        <div style="font-size:2rem;margin-bottom:0.75rem">🧬</div>
+        <div style="font-weight:700;margin-bottom:0.4rem">Behavioral Analytics</div>
+        <div class="text-sm text-muted" style="margin-bottom:0.75rem">LSTM-based anomaly scoring for loitering, unusual trajectories, and repeated zone presence detection.</div>
+        <div class="badge badge-purple">ACTIVE</div>
+      </div>
+      <div class="card" style="border-top:2px solid var(--color-safe)">
+        <div style="font-size:2rem;margin-bottom:0.75rem">📡</div>
+        <div style="font-weight:700;margin-bottom:0.4rem">IoT Sensor Fusion</div>
+        <div class="text-sm text-muted" style="margin-bottom:0.75rem">Bayesian fusion of RFID asset tags, motion sensors, and smart lock events for probabilistic threat scoring.</div>
+        <div class="badge badge-safe">ACTIVE</div>
+      </div>
+      <div class="card" style="border-top:2px solid var(--color-warn)">
+        <div style="font-size:2rem;margin-bottom:0.75rem">🔮</div>
+        <div style="font-weight:700;margin-bottom:0.4rem">Predictive Risk Engine</div>
+        <div class="text-sm text-muted" style="margin-bottom:0.75rem">Temporal + spatial theft probability modeling using historical patterns, events, and time-of-day analysis.</div>
+        <div class="badge badge-warn">ACTIVE</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECENT ALERTS + TOP RISK ZONES -->
+  <div class="grid-2">
+    <div class="card section">
+      <div class="card-header">
+        <span class="section-title">🚨 Recent Alerts</span>
+        <a href="incidents.html" class="btn btn-ghost btn-sm">View All</a>
+      </div>
+      <div id="alertList">
+        <div class="alert-strip danger"><span>🚨 💻</span><div style="flex:1"><div class="fw-700 text-sm">RFID tag offline — iPad Pro missing from Hostel C</div><div class="text-xs text-muted">Z005 · AI Confidence: 94%</div></div><span class="alert-time">22:15</span></div>
+        <div class="alert-strip warn"><span>⚠️ 👁️</span><div style="flex:1"><div class="fw-700 text-sm">Suspicious loitering — Library Laptop Zone 23 min</div><div class="text-xs text-muted">Z002 · AI Confidence: 81%</div></div><span class="alert-time">14:30</span></div>
+        <div class="alert-strip danger"><span>🚨 🚪</span><div style="flex:1"><div class="fw-700 text-sm">Biometric bypass attempt — Server Room</div><div class="text-xs text-muted">Z003 · AI Confidence: 97%</div></div><span class="alert-time">01:30</span></div>
+        <div class="alert-strip warn"><span>⚠️ 📡</span><div style="flex:1"><div class="fw-700 text-sm">Asset movement without authorization — Library</div><div class="text-xs text-muted">Z002 · AI Confidence: 76%</div></div><span class="alert-time">07:45</span></div>
+      </div>
+    </div>
+    <div class="card section">
+      <div class="card-header">
+        <span class="section-title">🔥 High Risk Zones</span>
+        <a href="analytics.html" class="btn btn-ghost btn-sm">Heatmap</a>
+      </div>
+      <div id="zoneRiskList">
+        <div class="zone-row"><span class="zone-name">Server Room (Z003)</span><div class="zone-risk-bar"><div class="progress-bar"><div class="progress-fill danger" style="width:91%"></div></div></div><span class="zone-risk-val text-danger">91%</span></div>
+        <div class="zone-row"><span class="zone-name">CS Lab A (Z001)</span><div class="zone-risk-bar"><div class="progress-bar"><div class="progress-fill danger" style="width:82%"></div></div></div><span class="zone-risk-val text-danger">82%</span></div>
+        <div class="zone-row"><span class="zone-name">Electronics Lab (Z004)</span><div class="zone-risk-bar"><div class="progress-bar"><div class="progress-fill warn" style="width:78%"></div></div></div><span class="zone-risk-val text-warn">78%</span></div>
+        <div class="zone-row"><span class="zone-name">Parking North (Z006)</span><div class="zone-risk-bar"><div class="progress-bar"><div class="progress-fill warn" style="width:72%"></div></div></div><span class="zone-risk-val text-warn">72%</span></div>
+        <div class="zone-row"><span class="zone-name">Library (Z002)</span><div class="zone-risk-bar"><div class="progress-bar"><div class="progress-fill warn" style="width:65%"></div></div></div><span class="zone-risk-val text-warn">65%</span></div>
+        <div class="zone-row"><span class="zone-name">Hostel C (Z005)</span><div class="zone-risk-bar"><div class="progress-bar"><div class="progress-fill safe" style="width:58%"></div></div></div><span class="zone-risk-val text-safe">58%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYSTEM METRICS -->
+  <div class="section mt-2">
+    <div class="section-header"><div class="section-title">⚙️ System Health</div></div>
+    <div class="grid-4 stagger">
+      <div class="card"><div class="card-title mb-1">Detection Latency</div><div class="card-value text-safe" style="font-size:1.6rem">1.4s</div><div class="text-xs text-muted">Target: &lt;2s ✓</div></div>
+      <div class="card"><div class="card-title mb-1">Model Accuracy (F1)</div><div class="card-value text-cyan" style="font-size:1.6rem">94.2%</div><div class="text-xs text-muted">Precision 96% · Recall 92%</div></div>
+      <div class="card"><div class="card-title mb-1">False Alarm Rate</div><div class="card-value text-safe" style="font-size:1.6rem">3.8%</div><div class="text-xs text-muted">Below 5% threshold ✓</div></div>
+      <div class="card"><div class="card-title mb-1">System Uptime</div><div class="card-value text-safe" style="font-size:1.6rem">99.7%</div><div class="text-xs text-muted">30-day rolling average</div></div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid var(--border);padding:1.5rem 2rem;text-align:center;color:var(--text-muted);font-size:0.78rem;margin-top:3rem">
+  <span>SENTINEL AI · Laptop Theft Identification System · RCAS Hackathon 2026</span>
+  <span style="margin:0 1rem">·</span>
+  <span>Developed by Prof. R. Anjit Raja</span>
+</footer>
+
+</main>
+
+<script src="assets/js/behavioral.js"></script>
+<script src="assets/js/risk-engine.js"></script>
+<script src="assets/js/sensor-fusion.js"></script>
+<script src="assets/js/alerts.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  RiskEngine.start(4000);
+  SensorFusion.start(2500);
+  BehavioralEngine.start(4000);
+  AlertSystem.start(7000);
+  App.init();
+  // Live zone risk updates
+  RiskEngine.subscribe(evt=>{
+    const scores=evt.scores;
+    const zones=[
+      {id:'Z001',name:'CS Lab A',el:0},{id:'Z002',name:'Library',el:1},
+      {id:'Z003',name:'Server Room',el:2},{id:'Z004',name:'Electronics Lab',el:3},
+      {id:'Z005',name:'Hostel C',el:4},{id:'Z006',name:'Parking North',el:5}
+    ];
+    const rows=document.querySelectorAll('#zoneRiskList .zone-row');
+    zones.forEach((z,i)=>{
+      const row=rows[i]; if(!row) return;
+      const s=scores[z.id]||0;
+      const pct=(s*100).toFixed(0)+'%';
+      const bar=row.querySelector('.progress-fill');
+      const val=row.querySelector('.zone-risk-val');
+      if(bar) bar.style.width=pct;
+      if(val){ val.textContent=(s*100).toFixed(0)+'%'; val.className='zone-risk-val '+(s>0.75?'text-danger':s>0.55?'text-warn':'text-safe'); }
+    });
+  });
+</script>
+</body>
+</html>

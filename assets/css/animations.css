@@ -1,0 +1,178 @@
+/* ===========================
+   ANIMATIONS & MICRO-EFFECTS
+   =========================== */
+
+/* Entrance animations */
+.anim-fade-up   { animation: fadeInUp 0.6s ease forwards; }
+.anim-fade-in   { animation: fadeIn 0.5s ease forwards; }
+.anim-slide-right { animation: slideInRight 0.5s ease forwards; }
+
+/* Staggered children */
+.stagger > * { opacity: 0; animation: fadeInUp 0.5s ease forwards; }
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger > *:nth-child(8) { animation-delay: 0.4s; }
+
+/* Scan effect overlay for camera feeds */
+.scan-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.scan-overlay::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+  animation: scanLine 3s linear infinite;
+  opacity: 0.5;
+}
+
+/* Radar sweep */
+.radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(0,212,255,0.25) 60deg, transparent 120deg);
+  animation: radarSpin 3s linear infinite;
+  transform-origin: center;
+}
+@keyframes radarSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Ripple on alert */
+.ripple-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--color-danger);
+  animation: rippleOut 1.5s ease-out infinite;
+  opacity: 0;
+}
+@keyframes rippleOut {
+  0%   { width: 10px; height: 10px; opacity: 0.8; margin: -5px; }
+  100% { width: 60px; height: 60px; opacity: 0; margin: -30px; }
+}
+
+/* Number counter increment animation */
+.count-up { animation: countUp 1s ease; }
+@keyframes countUp {
+  from { transform: scale(0.85); opacity: 0.5; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Glow pulse on high risk cards */
+.glow-danger { animation: dangerGlow 1.5s ease-in-out infinite; }
+@keyframes dangerGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(239,68,68,0.3); border-color: rgba(239,68,68,0.3); }
+  50%       { box-shadow: 0 0 30px rgba(239,68,68,0.6); border-color: rgba(239,68,68,0.7); }
+}
+
+.glow-warn { animation: warnGlow 2s ease-in-out infinite; }
+@keyframes warnGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(245,158,11,0.2); }
+  50%       { box-shadow: 0 0 24px rgba(245,158,11,0.5); }
+}
+
+.glow-cyan { animation: cyanGlow 2.5s ease-in-out infinite; }
+@keyframes cyanGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0,212,255,0.2); }
+  50%       { box-shadow: 0 0 30px rgba(0,212,255,0.5); }
+}
+
+/* Heartbeat for live indicator */
+.live-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--color-danger);
+  display: inline-block;
+  animation: heartbeat 1.2s ease-in-out infinite;
+  box-shadow: 0 0 6px var(--color-danger);
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.4); opacity: 0.7; }
+}
+
+/* Float animation for hero elements */
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* Shimmer loading */
+.shimmer {
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-tertiary) 50%, var(--bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Blink alert text */
+.blink-alert {
+  animation: blinkAlert 0.8s step-end infinite;
+}
+@keyframes blinkAlert {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+/* Rotating ring */
+.spin-slow { animation: spinSlow 8s linear infinite; }
+.spin-fast { animation: spinSlow 2s linear infinite; }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+
+/* Progress bar fill animation */
+.progress-fill { transition: width 1.2s cubic-bezier(0.4,0,0.2,1); }
+
+/* Slide drawer / panel transition */
+.panel-slide-in  { animation: panelIn 0.4s cubic-bezier(0.4,0,0.2,1) forwards; }
+.panel-slide-out { animation: panelOut 0.3s cubic-bezier(0.4,0,0.2,1) forwards; }
+@keyframes panelIn  { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes panelOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+
+/* Matrix rain text effect (used in bg decoration) */
+.matrix-char {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent-cyan);
+  opacity: 0.15;
+  font-size: 0.7rem;
+  animation: matrixFall 4s linear infinite;
+}
+@keyframes matrixFall {
+  0%   { opacity: 0.2; transform: translateY(-20px); }
+  50%  { opacity: 0.15; }
+  100% { opacity: 0; transform: translateY(40px); }
+}
+
+/* Keyframe base definitions */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scanLine {
+  0%   { top: -2px; }
+  100% { top: 100%; }
+}

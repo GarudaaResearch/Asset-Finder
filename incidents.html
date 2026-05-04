@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Incident Management — SENTINEL AI</title>
+<meta name="description" content="Incident log, forensic replay, and tamper-proof blockchain asset ledger for institutional asset security."/>
+<link rel="stylesheet" href="assets/css/main.css"/>
+<link rel="stylesheet" href="assets/css/animations.css"/>
+<link rel="stylesheet" href="assets/css/dashboard.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="index.html">
+    <div class="nav-logo">🛡️</div>
+    <div><div class="nav-title">SENTINEL AI</div><div class="nav-subtitle">Asset Protection Intelligence</div></div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">⌂ Command Center</a>
+    <a class="nav-link" href="dashboard.html">📹 Live Monitor</a>
+    <a class="nav-link" href="analytics.html">📊 Analytics</a>
+    <a class="nav-link active" href="incidents.html">📋 Incidents</a>
+  </div>
+  <div class="nav-status">
+    <div id="threatBadge" class="threat-badge medium"><span class="pulse-dot"></span>MEDIUM THREAT</div>
+    <span class="mono text-muted text-xs" id="liveClock">--:--:--</span>
+  </div>
+</nav>
+
+<main class="main">
+<div class="container page-content">
+
+  <!-- HEADER -->
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+    <div>
+      <h1 style="font-size:1.6rem;font-weight:800;letter-spacing:-0.02em">📋 Incident Management</h1>
+      <p class="text-muted text-sm">Forensic replay, tamper-proof blockchain ledger, and incident response tracking.</p>
+    </div>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" onclick="exportLog()">⬇️ Export Log</button>
+      <button class="btn btn-primary btn-sm" onclick="runReplay()">▶️ Run Simulation</button>
+    </div>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="stats-grid stagger mb-2">
+    <div class="card"><div class="card-header"><span class="card-title">Total Incidents</span><div class="card-icon" style="background:rgba(0,212,255,0.1)">📋</div></div><div class="card-value text-cyan">53</div><div class="card-label">All time</div></div>
+    <div class="card glow-danger"><div class="card-header"><span class="card-title">Confirmed Thefts</span><div class="card-icon" style="background:rgba(239,68,68,0.1)">🔴</div></div><div class="card-value text-danger">8</div><div class="card-label">Requires action</div></div>
+    <div class="card"><div class="card-header"><span class="card-title">Prevented</span><div class="card-icon" style="background:rgba(16,185,129,0.1)">✅</div></div><div class="card-value text-safe">31</div><div class="card-label">AI intervention</div></div>
+    <div class="card"><div class="card-header"><span class="card-title">False Alarms</span><div class="card-icon" style="background:rgba(100,116,139,0.1)">ℹ️</div></div><div class="card-value" style="color:var(--text-muted)">14</div><div class="card-label">3.8% false alarm rate</div></div>
+    <div class="card"><div class="card-header"><span class="card-title">Avg Response</span><div class="card-icon" style="background:rgba(245,158,11,0.1)">⏱️</div></div><div class="card-value text-warn">127s</div><div class="card-label">Mean time to respond</div></div>
+    <div class="card"><div class="card-header"><span class="card-title">Value Protected</span><div class="card-icon" style="background:rgba(16,185,129,0.1)">💰</div></div><div class="card-value text-safe">₹32L</div><div class="card-label">Assets saved by system</div></div>
+  </div>
+
+  <div class="grid-2 mb-2">
+
+    <!-- INCIDENT LOG TABLE -->
+    <div class="card" style="grid-column:1/-1">
+      <div class="card-header">
+        <span class="section-title">🗂️ Incident Log</span>
+        <div style="display:flex;gap:0.5rem">
+          <select id="filterSev" onchange="filterTable()" class="btn btn-ghost btn-sm" style="cursor:pointer">
+            <option value="">All Severity</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <select id="filterType" onchange="filterTable()" class="btn btn-ghost btn-sm" style="cursor:pointer">
+            <option value="">All Types</option>
+            <option value="theft_confirmed">Theft</option>
+            <option value="suspicious_activity">Suspicious</option>
+            <option value="intrusion_attempt">Intrusion</option>
+            <option value="unauthorized_access">Unauth Access</option>
+            <option value="false_alarm">False Alarm</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="incidentTable">
+          <thead>
+            <tr>
+              <th>ID</th><th>Timestamp</th><th>Zone</th><th>Type</th>
+              <th>Severity</th><th>AI Confidence</th><th>Response</th><th>Status</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="incidentTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="grid-2 mb-2">
+
+    <!-- FORENSIC REPLAY -->
+    <div class="card">
+      <div class="card-header">
+        <span class="section-title">🎬 Forensic Incident Replay</span>
+        <span class="badge badge-info" id="replayStatus">Ready</span>
+      </div>
+      <div id="replayTimeline" class="replay-timeline" style="max-height:400px;overflow-y:auto;padding-bottom:1rem">
+        <!-- Populated by JS -->
+        <p class="text-muted text-sm">Click "▶️ Run Simulation" to replay the latest incident timeline.</p>
+      </div>
+      <div style="margin-top:1rem;display:flex;gap:0.75rem">
+        <button class="btn btn-primary" onclick="runReplay()" id="replayBtn">▶️ Start Replay</button>
+        <button class="btn btn-ghost" onclick="clearReplay()">⏹ Clear</button>
+      </div>
+    </div>
+
+    <!-- BLOCKCHAIN ASSET LEDGER -->
+    <div class="card">
+      <div class="card-header">
+        <span class="section-title">⛓️ Blockchain Asset Ledger</span>
+        <span class="badge badge-safe">TAMPER-PROOF</span>
+      </div>
+      <div class="text-xs text-muted mb-1">Immutable asset event log — SHA-256 hash chain</div>
+      <div id="blockchainLog" style="max-height:380px;overflow-y:auto">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FEDERATED LEARNING PANEL -->
+  <div class="card mb-2" style="border:1px solid rgba(139,92,246,0.3)">
+    <div class="card-header">
+      <span class="section-title">🔗 Federated Learning & Privacy Metrics</span>
+      <span class="badge badge-purple">PRIVACY-PRESERVING</span>
+    </div>
+    <div class="grid-4">
+      <div style="padding:1rem;background:var(--glass);border-radius:8px;text-align:center">
+        <div style="font-size:1.8rem;font-weight:800;color:var(--accent-purple)">7</div>
+        <div class="text-xs text-muted">Campus Nodes</div>
+        <div class="progress-bar mt-1"><div class="progress-fill" style="width:100%;background:var(--accent-purple)"></div></div>
+      </div>
+      <div style="padding:1rem;background:var(--glass);border-radius:8px;text-align:center">
+        <div style="font-size:1.8rem;font-weight:800;color:var(--accent-cyan)">ε=0.8</div>
+        <div class="text-xs text-muted">Differential Privacy Budget</div>
+        <div class="progress-bar mt-1"><div class="progress-fill cyan" style="width:80%"></div></div>
+      </div>
+      <div style="padding:1rem;background:var(--glass);border-radius:8px;text-align:center">
+        <div style="font-size:1.8rem;font-weight:800;color:var(--color-safe)">0%</div>
+        <div class="text-xs text-muted">Raw Data Shared</div>
+        <div class="progress-bar mt-1"><div class="progress-fill safe" style="width:100%"></div></div>
+      </div>
+      <div style="padding:1rem;background:var(--glass);border-radius:8px;text-align:center">
+        <div style="font-size:1.8rem;font-weight:800;color:var(--color-safe)">+3.2%</div>
+        <div class="text-xs text-muted">Accuracy Gain (Fed)</div>
+        <div class="progress-bar mt-1"><div class="progress-fill safe" style="width:75%"></div></div>
+      </div>
+    </div>
+    <div class="alert-strip info mt-2">
+      <span>🔗</span>
+      <div style="flex:1"><div class="fw-700 text-sm">Model aggregation completed — Round 47</div>
+      <div class="text-xs text-muted">Local gradients from 7 campus nodes aggregated without sharing raw surveillance data. GDPR compliant.</div></div>
+      <span class="alert-time">02:00 UTC</span>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<script src="assets/js/behavioral.js"></script>
+<script src="assets/js/risk-engine.js"></script>
+<script src="assets/js/sensor-fusion.js"></script>
+<script src="assets/js/alerts.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+const INCIDENTS = [
+  {id:'INC-2026-001',ts:'2026-05-03 22:15',zone:'Z005 Hostel C',type:'theft_confirmed',sev:'critical',asset:'iPad Pro 12.9',aiConf:0.94,response:45,resolved:false},
+  {id:'INC-2026-002',ts:'2026-05-01 14:30',zone:'Z002 Library',type:'suspicious_activity',sev:'high',asset:'MacBook Pro',aiConf:0.81,response:120,resolved:true},
+  {id:'INC-2026-003',ts:'2026-04-28 07:45',zone:'Z001 CS Lab A',type:'unauthorized_access',sev:'medium',asset:'—',aiConf:0.76,response:300,resolved:true},
+  {id:'INC-2026-004',ts:'2026-04-25 23:00',zone:'Z006 Parking',type:'theft_confirmed',sev:'high',asset:'MSI Creator Pro',aiConf:0.88,response:60,resolved:false},
+  {id:'INC-2026-005',ts:'2026-04-20 16:45',zone:'Z002 Library',type:'false_alarm',sev:'low',asset:'Sony Camera',aiConf:0.62,response:180,resolved:true},
+  {id:'INC-2026-006',ts:'2026-04-15 01:30',zone:'Z003 Server Room',type:'intrusion_attempt',sev:'critical',asset:'—',aiConf:0.97,response:15,resolved:true},
+];
+
+const SEV_BADGE = {critical:'badge-critical',high:'badge-danger',medium:'badge-warn',low:'badge-info'};
+const TYPE_LABEL = {theft_confirmed:'Theft',suspicious_activity:'Suspicious',unauthorized_access:'Unauth Access',intrusion_attempt:'Intrusion',false_alarm:'False Alarm',vehicle_break_in:'Vehicle Break-in'};
+
+function renderTable(data) {
+  const tbody = document.getElementById('incidentTableBody');
+  tbody.innerHTML = data.map(inc=>`
+    <tr>
+      <td><span class="mono text-xs text-cyan">${inc.id}</span></td>
+      <td><span class="mono text-xs">${inc.ts}</span></td>
+      <td><span class="text-sm">${inc.zone}</span></td>
+      <td><span class="badge badge-info">${TYPE_LABEL[inc.type]||inc.type}</span></td>
+      <td><span class="badge ${SEV_BADGE[inc.sev]||'badge-info'}">${inc.sev.toUpperCase()}</span></td>
+      <td><span class="mono fw-700 ${inc.aiConf>0.85?'text-danger':inc.aiConf>0.7?'text-warn':'text-safe'}">${(inc.aiConf*100).toFixed(0)}%</span></td>
+      <td><span class="mono text-xs">${inc.response}s</span></td>
+      <td><span class="badge ${inc.resolved?'badge-safe':'badge-danger'}">${inc.resolved?'RESOLVED':'OPEN'}</span></td>
+      <td><button class="btn btn-ghost btn-sm" onclick="replayIncident('${inc.id}')">🎬 Replay</button></td>
+    </tr>`).join('');
+}
+
+function filterTable() {
+  const sev  = document.getElementById('filterSev').value;
+  const type = document.getElementById('filterType').value;
+  let filtered = INCIDENTS;
+  if(sev)  filtered = filtered.filter(i=>i.sev===sev);
+  if(type) filtered = filtered.filter(i=>i.type===type);
+  renderTable(filtered);
+}
+
+renderTable(INCIDENTS);
+
+// Blockchain log
+const BLOCK_EVENTS = [
+  {hash:'a3f4b2c1d8e9',action:'RFID tag RFID-TAG-E001 status → MISSING',asset:'iPad Pro 12.9',ts:'22:15:33'},
+  {hash:'9c8b7a6f5e4d',action:'Alert INC-2026-001 created → CRITICAL',asset:'iPad Pro 12.9',ts:'22:15:35'},
+  {hash:'f1e2d3c4b5a6',action:'Camera CAM-10 detection flagged',asset:'—',ts:'22:15:36'},
+  {hash:'2b3c4d5e6f7a',action:'RFID tag RFID-TAG-B002 signal → WEAK',asset:'MacBook Pro',ts:'14:30:12'},
+  {hash:'8a9b0c1d2e3f',action:'Behavioral anomaly — Z002 loitering 23min',asset:'—',ts:'14:31:45'},
+  {hash:'c7d8e9f0a1b2',action:'Biometric fail ×3 — Server Room door',asset:'—',ts:'01:30:07'},
+  {hash:'5e6f7a8b9c0d',action:'Alert INC-2026-006 created → CRITICAL',asset:'—',ts:'01:30:09'},
+  {hash:'3f4a5b6c7d8e',action:'Smart lock SL-02 tamper event logged',asset:'—',ts:'01:30:11'},
+];
+
+document.getElementById('blockchainLog').innerHTML = BLOCK_EVENTS.map((b,i)=>`
+  <div class="block-chain-entry">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+      <span style="font-size:1rem">⛓️</span>
+      ${i<BLOCK_EVENTS.length-1?'<div class="block-arrow" style="flex:1"></div>':''}
+    </div>
+    <div style="flex:1;min-width:0">
+      <div class="block-hash">#${b.hash}</div>
+      <div class="text-sm fw-700 mt-1">${b.action}</div>
+      ${b.asset!=='—'?`<div class="text-xs text-cyan">Asset: ${b.asset}</div>`:''}
+      <div class="text-xs text-muted">${b.ts} UTC</div>
+    </div>
+  </div>`).join('');
+
+// Forensic replay
+const REPLAY_NODES = [
+  {time:'22:14:55',text:'Person enters Hostel C via main entrance',detail:'CAM-10 — No anomaly yet',sev:'info'},
+  {time:'22:15:10',text:'Behavioral AI flags loitering near charging station',detail:'LSTM Score: 0.61 → threshold 0.65',sev:'warn'},
+  {time:'22:15:22',text:'RFID signal for iPad Pro weakens',detail:'Tag RFID-TAG-E001: RSSI −78 dBm → −95 dBm',sev:'warn'},
+  {time:'22:15:33',text:'RFID tag goes OFFLINE',detail:'Bayesian fusion probability: 0.92 theft likelihood',sev:'danger'},
+  {time:'22:15:35',text:'⚠️ CRITICAL ALERT triggered',detail:'Alert INC-2026-001 created and dispatched',sev:'danger'},
+  {time:'22:15:36',text:'AI detection: person with large bag exits east corridor',detail:'CAM-10 confidence: 94% — bag size anomaly detected',sev:'danger'},
+  {time:'22:15:40',text:'SMS + App notification sent to Security Officer',detail:'Response acknowledged at 22:16:05',sev:'warn'},
+  {time:'22:16:05',text:'Security team dispatched to Hostel C east exit',detail:'ETA: 4 minutes',sev:'info'},
+  {time:'22:16:15',text:'Blockchain event logged — immutable record created',detail:'Hash: a3f4b2c1d8e9...',sev:'info'},
+];
+
+function runReplay() {
+  clearReplay();
+  document.getElementById('replayStatus').textContent='Playing...';
+  document.getElementById('replayBtn').disabled=true;
+  const tl = document.getElementById('replayTimeline');
+  tl.innerHTML='';
+  REPLAY_NODES.forEach((node,i)=>{
+    setTimeout(()=>{
+      const div=document.createElement('div');
+      div.className=`replay-node ${node.sev}`;
+      div.style.animationDelay='0s';
+      div.innerHTML=`<div class="replay-node-time">${node.time}</div>
+        <div class="replay-node-text">${node.text}</div>
+        <div class="replay-node-detail">${node.detail}</div>`;
+      tl.appendChild(div);
+      tl.scrollTop=tl.scrollHeight;
+      if(i===REPLAY_NODES.length-1){
+        document.getElementById('replayStatus').textContent='Completed';
+        document.getElementById('replayBtn').disabled=false;
+      }
+    }, i*900);
+  });
+}
+
+function clearReplay() {
+  document.getElementById('replayTimeline').innerHTML='<p class="text-muted text-sm">Click ▶️ Start Replay to begin the forensic timeline.</p>';
+  document.getElementById('replayStatus').textContent='Ready';
+}
+
+function replayIncident(id) {
+  document.getElementById('replayTimeline').scrollIntoView({behavior:'smooth'});
+  runReplay();
+}
+
+function exportLog() {
+  const csv = ['ID,Timestamp,Zone,Type,Severity,AI Confidence,Response(s),Resolved',
+    ...INCIDENTS.map(i=>`${i.id},${i.ts},${i.zone},${i.type},${i.sev},${(i.aiConf*100).toFixed(0)}%,${i.response},${i.resolved}`)
+  ].join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='SENTINEL_AI_Incident_Log.csv';
+  a.click();
+}
+
+RiskEngine.start(5000);
+SensorFusion.start(3000);
+BehavioralEngine.start(4000);
+AlertSystem.start(7000);
+App.init();
+</script>
+</body>
+</html>

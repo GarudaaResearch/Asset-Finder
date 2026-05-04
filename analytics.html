@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Predictive Analytics — SENTINEL AI</title>
+<meta name="description" content="AI-powered theft risk heatmaps, temporal forecasting and behavioral intelligence analytics."/>
+<link rel="stylesheet" href="assets/css/main.css"/>
+<link rel="stylesheet" href="assets/css/animations.css"/>
+<link rel="stylesheet" href="assets/css/dashboard.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="index.html">
+    <div class="nav-logo">🛡️</div>
+    <div><div class="nav-title">SENTINEL AI</div><div class="nav-subtitle">Asset Protection Intelligence</div></div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">⌂ Command Center</a>
+    <a class="nav-link" href="dashboard.html">📹 Live Monitor</a>
+    <a class="nav-link active" href="analytics.html">📊 Analytics</a>
+    <a class="nav-link" href="incidents.html">📋 Incidents</a>
+  </div>
+  <div class="nav-status">
+    <div id="threatBadge" class="threat-badge medium"><span class="pulse-dot"></span>MEDIUM THREAT</div>
+    <span class="mono text-muted text-xs" id="liveClock">--:--:--</span>
+  </div>
+</nav>
+
+<main class="main">
+<div class="container page-content">
+
+  <!-- PAGE HEADER -->
+  <div style="margin-bottom:1.5rem">
+    <h1 style="font-size:1.6rem;font-weight:800;letter-spacing:-0.02em">📊 Predictive Intelligence Analytics</h1>
+    <p class="text-muted text-sm">AI-driven theft risk forecasting, behavioral anomaly mapping, and spatial heatmap visualization.</p>
+  </div>
+
+  <!-- EVENT CONTEXT SELECTOR -->
+  <div class="card mb-2" style="padding:1rem 1.5rem">
+    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+      <span class="text-sm fw-700">📅 Campus Event Context:</span>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap" id="eventBtns">
+        <button class="btn btn-primary btn-sm" onclick="setEvent('normal')" id="ev-normal">Normal Day</button>
+        <button class="btn btn-ghost btn-sm" onclick="setEvent('exam_week')" id="ev-exam_week">📝 Exam Week</button>
+        <button class="btn btn-ghost btn-sm" onclick="setEvent('holiday')" id="ev-holiday">🎉 Holiday</button>
+        <button class="btn btn-ghost btn-sm" onclick="setEvent('after_hours')" id="ev-after_hours">🌙 After Hours</button>
+        <button class="btn btn-ghost btn-sm" onclick="setEvent('maintenance')" id="ev-maintenance">🔧 Maintenance</button>
+      </div>
+      <span class="badge badge-warn" id="riskModifier">Modifier: 1.0×</span>
+    </div>
+  </div>
+
+  <!-- HEATMAP + TOP RISKS -->
+  <div class="grid-2 mb-2">
+
+    <!-- Campus Heatmap -->
+    <div class="card">
+      <div class="card-header">
+        <span class="section-title">🗺️ Campus Risk Heatmap <span>Live</span></span>
+        <span class="live-dot"></span>
+      </div>
+      <div class="heatmap-wrap">
+        <canvas id="heatmapCanvas" width="600" height="290"></canvas>
+      </div>
+      <div class="heatmap-legend">
+        <span class="text-safe text-xs">LOW</span>
+        <div class="legend-gradient"></div>
+        <span class="text-danger text-xs">CRITICAL</span>
+      </div>
+    </div>
+
+    <!-- Zone Risk Ranking -->
+    <div class="card">
+      <div class="card-header">
+        <span class="section-title">🏆 Zone Risk Ranking</span>
+        <span class="badge badge-danger" id="topZoneBadge">Z003 Highest</span>
+      </div>
+      <div id="zoneRanking">
+        <!-- JS populated -->
+        <div class="zone-row"><span style="min-width:24px;font-weight:700;color:var(--color-danger)">1</span><span class="zone-name">Server Room (Z003)</span><div class="zone-risk-bar"><div class="progress-bar"><div class="progress-fill danger" style="width:91%"></div></div></div><span class="zone-risk-val text-danger mono">91%</span></div>
+        <div class="zone-row"><span style="min-width:24px;font-weight:700;color:var(--color-danger)">2</span><span class="zone-name">CS Lab A (Z001)</span><div class="zone-risk-bar"><div class="progress-bar"><div class="progress-fill danger" style="width:82%"></div></div></div><span class="zone-risk-val text-danger mono">82%</span></div>
+        <div class="zone-row"><span style="min-width:24px;font-weight:700;color:var(--color-warn)">3</span><span class="zone-name">Electronics Lab (Z004)</span><div class="zone-risk-bar"><div class="progress-bar"><div class="progress-fill warn" style="width:78%"></div></div></div><span class="zone-risk-val text-warn mono">78%</span></div>
+        <div class="zone-row"><span style="min-width:24px;font-weight:700;color:var(--color-warn)">4</span><span class="zone-name">Parking North (Z006)</span><div class="zone-risk-bar"><div class="progress-bar"><div class="progress-fill warn" style="width:72%"></div></div></div><span class="zone-risk-val text-warn mono">72%</span></div>
+        <div class="zone-row"><span style="min-width:24px;font-weight:700;color:var(--color-warn)">5</span><span class="zone-name">Library (Z002)</span><div class="zone-risk-bar"><div class="progress-bar"><div class="progress-fill warn" style="width:65%"></div></div></div><span class="zone-risk-val text-warn mono">65%</span></div>
+        <div class="zone-row"><span style="min-width:24px;font-weight:700;color:var(--color-safe)">6</span><span class="zone-name">Hostel C (Z005)</span><div class="zone-risk-bar"><div class="progress-bar"><div class="progress-fill safe" style="width:58%"></div></div></div><span class="zone-risk-val text-safe mono">58%</span></div>
+      </div>
+      <div class="card" style="margin-top:1rem;padding:0.85rem;background:rgba(0,212,255,0.07);border-color:var(--border-accent)">
+        <div class="text-xs fw-700 text-cyan mb-1">🔮 Predictive Alert</div>
+        <div class="text-sm" id="predictiveAlert">Server Room at highest risk in next 2 hours. Recommend security patrol.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CHARTS ROW 1 -->
+  <div class="grid-2 mb-2">
+
+    <!-- 24-Hour Risk Forecast -->
+    <div class="card">
+      <div class="card-header">
+        <span class="section-title">⏰ 24-Hour Theft Risk Forecast <span id="forecastZone">Z003 — Server Room</span></span>
+      </div>
+      <div class="chart-container" style="height:220px">
+        <canvas id="hourlyChart"></canvas>
+      </div>
+      <div style="display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap" id="forecastZoneBtns">
+        <button class="btn btn-primary btn-sm" onclick="updateForecast('Z003')">Server Room</button>
+        <button class="btn btn-ghost btn-sm" onclick="updateForecast('Z001')">CS Lab A</button>
+        <button class="btn btn-ghost btn-sm" onclick="updateForecast('Z002')">Library</button>
+        <button class="btn btn-ghost btn-sm" onclick="updateForecast('Z005')">Hostel C</button>
+      </div>
+    </div>
+
+    <!-- Zone Risk Bar Chart -->
+    <div class="card">
+      <div class="card-header">
+        <span class="section-title">📊 Zone Risk Comparison</span>
+        <span class="badge badge-info">Live</span>
+      </div>
+      <div class="chart-container" style="height:260px">
+        <canvas id="zoneBarChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CHARTS ROW 2 -->
+  <div class="grid-2 mb-2">
+
+    <!-- Incident Trend -->
+    <div class="card">
+      <div class="card-header">
+        <span class="section-title">📈 30-Day Incident Trend</span>
+        <div style="display:flex;gap:0.5rem">
+          <span class="badge badge-danger">Incidents</span>
+          <span class="badge badge-safe">Prevented</span>
+        </div>
+      </div>
+      <div class="chart-container" style="height:220px">
+        <canvas id="incidentChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Alert Type Distribution -->
+    <div class="card">
+      <div class="card-header">
+        <span class="section-title">🔍 Alert Type Distribution</span>
+        <span class="badge badge-info">53 Total</span>
+      </div>
+      <div class="chart-container" style="height:220px">
+        <canvas id="alertTypeChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BEHAVIORAL ANALYTICS + ASSET RISK -->
+  <div class="grid-2 mb-2">
+
+    <!-- LSTM Behavioral Score Timeline -->
+    <div class="card">
+      <div class="card-header">
+        <span class="section-title">🧬 LSTM Behavioral Anomaly Score</span>
+        <span class="live-dot"></span>
+      </div>
+      <div class="chart-container" style="height:200px">
+        <canvas id="behavioralChart"></canvas>
+      </div>
+      <div id="topAnomalies" style="margin-top:1rem">
+        <div class="text-xs fw-700 text-muted mb-1">TOP ANOMALOUS TRACKS</div>
+        <div id="anomalyList"></div>
+      </div>
+    </div>
+
+    <!-- High-Risk Assets -->
+    <div class="card">
+      <div class="card-header">
+        <span class="section-title">💻 High-Risk Asset Monitor</span>
+        <a href="incidents.html" class="btn btn-ghost btn-sm">View Incidents</a>
+      </div>
+      <div id="assetRiskList">
+        <div class="asset-strip missing"><span class="asset-icon">📱</span><div><div class="asset-name fw-700">iPad Pro 12.9</div><div class="asset-zone">Z005 — Hostel C · RFID Missing</div></div><span class="badge badge-critical">MISSING</span></div>
+        <div class="asset-strip alert" style="margin-top:0.5rem"><span class="asset-icon">💻</span><div><div class="asset-name fw-700">Apple MacBook Pro</div><div class="asset-zone">Z002 — Library · Signal Weak</div></div><span class="badge badge-warn">ALERT</span></div>
+        <div class="asset-strip alert" style="margin-top:0.5rem"><span class="asset-icon">💻</span><div><div class="asset-name fw-700">MSI Creator Pro</div><div class="asset-zone">Z006 — Parking · RFID Alert</div></div><span class="badge badge-warn">ALERT</span></div>
+        <div class="asset-strip" style="margin-top:0.5rem"><span class="asset-icon">💻</span><div><div class="asset-name fw-700">Lenovo ThinkPad X1</div><div class="asset-zone">Z002 — Library · Risk 35%</div></div><span class="badge badge-info">MONITOR</span></div>
+        <div class="asset-strip" style="margin-top:0.5rem"><span class="asset-icon">💻</span><div><div class="asset-name fw-700">Dell XPS 15</div><div class="asset-zone">Z001 — CS Lab A · Risk 12%</div></div><span class="badge badge-safe">SAFE</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SYSTEM PERFORMANCE -->
+  <div class="card mb-2">
+    <div class="card-header"><span class="section-title">⚙️ AI Model Performance Metrics</span></div>
+    <div class="grid-4">
+      <div style="text-align:center;padding:1rem;background:var(--glass);border-radius:var(--radius-sm)">
+        <div style="font-size:2rem;font-weight:800;color:var(--color-safe)">94.2%</div>
+        <div class="text-xs text-muted mt-1">F1-Score (Detection)</div>
+        <div class="progress-bar mt-1"><div class="progress-fill safe" style="width:94%"></div></div>
+      </div>
+      <div style="text-align:center;padding:1rem;background:var(--glass);border-radius:var(--radius-sm)">
+        <div style="font-size:2rem;font-weight:800;color:var(--accent-cyan)">96.1%</div>
+        <div class="text-xs text-muted mt-1">Precision</div>
+        <div class="progress-bar mt-1"><div class="progress-fill cyan" style="width:96%"></div></div>
+      </div>
+      <div style="text-align:center;padding:1rem;background:var(--glass);border-radius:var(--radius-sm)">
+        <div style="font-size:2rem;font-weight:800;color:var(--accent-purple)">92.4%</div>
+        <div class="text-xs text-muted mt-1">Recall</div>
+        <div class="progress-bar mt-1"><div class="progress-fill" style="width:92%;background:var(--accent-purple)"></div></div>
+      </div>
+      <div style="text-align:center;padding:1rem;background:var(--glass);border-radius:var(--radius-sm)">
+        <div style="font-size:2rem;font-weight:800;color:var(--color-safe)">3.8%</div>
+        <div class="text-xs text-muted mt-1">False Alarm Rate</div>
+        <div class="progress-bar mt-1"><div class="progress-fill safe" style="width:96%"></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<script src="assets/js/behavioral.js"></script>
+<script src="assets/js/risk-engine.js"></script>
+<script src="assets/js/sensor-fusion.js"></script>
+<script src="assets/js/alerts.js"></script>
+<script src="assets/js/heatmap.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  const MONTHLY = [8,12,6,9,7,11,5,6,4,3,5,8,12,7,6,9,5,4,7,3,5,6,8,4,3,5,7,2,4,3];
+  const behaviorHistory = Array.from({length:20},()=>Math.random()*0.6+0.1);
+
+  RiskEngine.start(4000);
+  SensorFusion.start(3000);
+  BehavioralEngine.start(3000);
+  AlertSystem.start(7000);
+  App.init();
+
+  // Render heatmap
+  HeatmapRenderer.render('heatmapCanvas');
+
+  // Render charts
+  ChartsEngine.hourlyRiskChart('hourlyChart', RiskEngine.getHourlyForecast('Z003'));
+  ChartsEngine.incidentTrendChart('incidentChart', MONTHLY);
+  ChartsEngine.alertTypeChart('alertTypeChart');
+  ChartsEngine.behavioralScoreChart('behavioralChart', behaviorHistory);
+
+  function updateForecast(zoneId) {
+    document.querySelectorAll('#forecastZoneBtns .btn').forEach(b=>b.className='btn btn-ghost btn-sm');
+    event.target.className='btn btn-primary btn-sm';
+    document.getElementById('forecastZone').textContent = zoneId + ' — ' + RiskEngine.zoneNames[zoneId];
+    ChartsEngine.hourlyRiskChart('hourlyChart', RiskEngine.getHourlyForecast(zoneId));
+  }
+
+  const MODIFIERS = {normal:'1.0×',exam_week:'1.45×',holiday:'1.35×',after_hours:'1.55×',maintenance:'1.25×'};
+  function setEvent(evt) {
+    RiskEngine.setEvent(evt);
+    document.querySelectorAll('#eventBtns .btn').forEach(b=>b.className='btn btn-ghost btn-sm');
+    document.getElementById('ev-'+evt).className='btn btn-primary btn-sm';
+    document.getElementById('riskModifier').textContent='Modifier: '+MODIFIERS[evt];
+    ChartsEngine.hourlyRiskChart('hourlyChart', RiskEngine.getHourlyForecast('Z003'));
+    updateZoneBar();
+    updatePredictiveAlert(evt);
+  }
+
+  function updatePredictiveAlert(evt) {
+    const msgs = {
+      normal:'Server Room at highest risk in next 2 hours. Recommend standard patrol.',
+      exam_week:'⚠️ EXAM WEEK: Library and CS Lab risk elevated 45%. Deploy additional patrols 6PM–midnight.',
+      holiday:'🎉 Holiday Mode: Parking and Hostel risk increased. Minimal staff — activate autonomous monitoring.',
+      after_hours:'🌙 After Hours: All zones at elevated risk. Smart locks engaged. Minimum 30-min patrol cycle recommended.',
+      maintenance:'🔧 Maintenance Mode: Unusual access patterns expected. Verify all contractor IDs via face recognition.'
+    };
+    document.getElementById('predictiveAlert').textContent = msgs[evt]||msgs.normal;
+  }
+
+  function updateZoneBar() {
+    const scores = RiskEngine.getZoneRisks();
+    const labels = Object.keys(scores);
+    const vals = Object.values(scores).map(v=>+(v*100).toFixed(1));
+    const CYAN='rgba(0,212,255,', RED='rgba(239,68,68,', AMBER='rgba(245,158,11,', GREEN='rgba(16,185,129,';
+    const colors = vals.map(v=>v>80?`${RED}0.85)`:v>60?`${AMBER}0.85)`:v>40?`${CYAN}0.7)`:`${GREEN}0.7)`);
+    ChartsEngine.zoneRiskBarChart('zoneBarChart', scores);
+  }
+  updateZoneBar();
+
+  // Live behavioral updates
+  const bHistory = [...behaviorHistory];
+  BehavioralEngine.start(3000);
+  BehavioralEngine.subscribe(()=>{
+    const score = BehavioralEngine.getOverallScore();
+    bHistory.push(score); if(bHistory.length>20) bHistory.shift();
+    ChartsEngine.behavioralScoreChart('behavioralChart', bHistory);
+    const anoms = BehavioralEngine.getAnomalies().slice(0,3);
+    const list = document.getElementById('anomalyList');
+    if(list) list.innerHTML = anoms.map(a=>`
+      <div class="alert-strip ${a.severity==='critical'?'danger':a.severity==='high'?'warn':'info'}" style="padding:0.45rem 0.75rem;margin-bottom:0.4rem">
+        <span style="font-size:0.85rem">👤</span>
+        <div style="flex:1;min-width:0"><div class="text-sm fw-700">${a.behavior}</div>
+        <div class="text-xs text-muted">${a.zoneName} · Score: ${(a.score*100).toFixed(0)}%</div></div>
+        <span class="badge badge-${a.severity==='critical'?'critical':a.severity==='high'?'warn':'info'}">${a.severity.toUpperCase()}</span>
+      </div>`).join('');
+  });
+
+  // Live risk heatmap updates
+  RiskEngine.subscribe(evt=>{
+    HeatmapRenderer.updateScores(evt.scores);
+    updateZoneBar();
+  });
+</script>
+</body>
+</html>
